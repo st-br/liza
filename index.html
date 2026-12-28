@@ -407,6 +407,10 @@ footer{padding-bottom:48px}
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity .6s var(--e),transform .6s var(--e)}
 .js .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
+/* плюс рисуется двумя линиями, поэтому при повороте остаётся ровно по центру */
+summary::after{content:"";font-size:0;width:32px;height:32px;flex:none;border-radius:50%;background:linear-gradient(var(--accent),var(--accent)) center/14px 2px no-repeat,linear-gradient(var(--accent),var(--accent)) center/2px 14px no-repeat,var(--tint);transition:transform .3s var(--e)}
+details[open] summary::after{content:"";transform:rotate(45deg)}
+footer{padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}
 </style>
 </head>
 <body>
@@ -488,7 +492,7 @@ footer{padding-bottom:48px}
 <footer>
  <div class="wrap">
   <div class="stamp"><b data-name>Елизавета</b><span data-city>Благовещенск</span></div>
-  <p class="note">Помощь в подготовке и понимании учебных проектов. Соблюдение правил вуза — ответственность студента. Сайт не связан с АмГУ.</p>
+  <p class="note">Помощь в подготовке и понимании учебных проектов. Соблюдение правил вуза — ответственность студента.</p>
  </div>
 </footer>
 <a class="btn fab" href="#contact">Обсудить задачу</a>
